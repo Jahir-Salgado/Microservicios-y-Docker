@@ -1,0 +1,32 @@
+services:
+  productservice:
+    build:
+      context: ./ProductoService
+      dockerfile: Dockerfile
+    ports:
+      - "5001:5000"
+
+  customerservice:
+    build:
+      context: ./CustomerService
+      dockerfile: Dockerfile
+    ports:
+      - "5002:5000"
+
+  orderservice:
+    build:
+      context: ./OrderService
+      dockerfile: Dockerfile
+    ports:
+      - "5003:5000"
+
+  gateway:
+    build:
+      context: ./Gateway
+      dockerfile: Dockerfile
+    ports:
+      - "8080:80"
+    depends_on:
+      - productservice
+      - customerservice
+      - orderservice
